@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using SQLite;
+using SQLiteNetExtensions.Attributes;
 namespace RadTaniaLab7.Models
 {
    public class ShopList
@@ -13,5 +15,8 @@ namespace RadTaniaLab7.Models
         [MaxLength(250), Unique]
         public string Description { get; set; }
         public DateTime Date { get; set; }
+
+        [SQLiteNetExtensions.Attributes.ForeignKey(typeof(Shop))]
+        public int ShopID { get; set; }
     }
 }
